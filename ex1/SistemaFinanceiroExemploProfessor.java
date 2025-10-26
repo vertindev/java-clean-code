@@ -1,0 +1,39 @@
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * CÓDIGO ORIGINAL - NÃO É UMA BOA PRÁTICA
+ * 
+ * Este código demonstra problemas estruturais que afetam:
+ * - Manutenibilidade
+ * - Testabilidade  
+ * - Confiabilidade
+ */
+public class SistemaFinanceiroAntigo {
+    private List contas;
+    private List valores;
+    
+    public SistemaFinanceiroAntigo() {
+        contas = new ArrayList<>();
+        valores = new ArrayList<>();
+    }
+
+    public void adicionarConta(String conta, double valor) {
+        contas.add(conta);
+        valores.add(valor);
+    }
+
+    public void gerarRelatorio() {
+        System.out.println("=== Relatório Financeiro ===");
+        for (int i = 0; i < contas.size(); i++) {
+            System.out.println(
+                "Conta: " + contas.get(i) + " - Saldo: " + valores.get(i));
+        }
+    }
+
+    public void processarPagamentos(double taxa) {
+        for (int i = 0; i < valores.size(); i++) {
+            valores.set(i, valores.get(i) - taxa);
+        }
+    }
+}
